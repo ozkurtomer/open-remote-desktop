@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Remote Desktop: reach your own computer from any browser</title>
+<meta name="description" content="Open-source, free remote access to your own computer. No account, no third-party relay. WebRTC end-to-end, Cloudflare Tunnel or Tailscale. macOS, Windows, Linux.">
+<meta property="og:title" content="Open Remote Desktop">
+<meta property="og:description" content="Reach your own computer from your phone's browser. Open source, no account, no AnyDesk or TeamViewer.">
+<meta property="og:image" content="https://ozkurtomer.github.io/open-remote-desktop/demo.gif">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#0b1020;--card:#121a33;--text:#e7ecf7;--muted:#9aa6c3;--accent:#4f8cff;--accent2:#33d1a0;--border:#223058}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+nav .brand{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--text);text-decoration:none}
+nav .brand img{width:28px;height:28px;border-radius:6px}
+nav .links a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:15px}
+nav .links a:hover{color:var(--text)}
+.lang{background:none;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:4px 10px;cursor:pointer;margin-left:18px}
+header{text-align:center;padding:48px 0 24px}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.15;margin:0 0 16px}
+h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:19px;max-width:680px;margin:0 auto 28px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff}.btn.ghost{border:1px solid var(--border);color:var(--text)}
+.demo{margin:40px auto 0;max-width:820px;border-radius:14px;overflow:hidden;border:1px solid var(--border);box-shadow:0 20px 60px #0008}
+.demo img{width:100%;display:block}
+.note{color:var(--muted);font-size:13px;text-align:center;margin-top:10px}
+section{padding:56px 0}
+h2{font-size:28px;margin:0 0 24px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
+.flow{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;overflow:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--muted);white-space:pre}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+td,th{padding:12px 14px;border-bottom:1px solid var(--border);text-align:left;font-size:15px}
+th{color:var(--muted);font-weight:600}
+.ok{color:var(--accent2)}.warn{color:#f5b942}
+ol.steps{max-width:640px;margin:0 auto;color:var(--muted)}ol.steps li{margin:8px 0}ol.steps b{color:var(--text)}
+footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
+[data-tr]{}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="#"><img src="icon.png" alt="">Open Remote Desktop</a>
+  <div class="links">
+    <a href="#features" data-en="Features" data-tr="Özellikler">Features</a>
+    <a href="#install" data-en="Install" data-tr="Kurulum">Install</a>
+    <a href="https://github.com/ozkurtomer/open-remote-desktop">GitHub</a>
+    <button class="lang" id="lang">TR</button>
+  </div>
+</nav>
+<header>
+  <h1 data-en="Reach <span>your own computer</span><br>from any browser" data-tr="<span>Kendi bilgisayarına</span><br>her tarayıcıdan eriş">Reach <span>your own computer</span><br>from any browser</h1>
+  <p class="lead" data-en="Open source and free. No account, no third-party remote desktop service. Install the app, set a password, connect from your phone." data-tr="Açık kaynak ve ücretsiz. Hesap yok, üçüncü taraf uzak masaüstü servisi yok. Uygulamayı kur, parola belirle, telefonundan bağlan.">Open source and free. No account, no third-party remote desktop service. Install the app, set a password, connect from your phone.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/ozkurtomer/open-remote-desktop/releases/latest" data-en="Download" data-tr="İndir">Download</a>
+    <a class="btn ghost" href="https://github.com/ozkurtomer/open-remote-desktop" data-en="★ Star on GitHub" data-tr="★ GitHub'da yıldızla">★ Star on GitHub</a>
+  </div>
+  <div class="demo"><img src="demo.gif" alt="Sign in, pick your computer, connect, control with pointer and keyboard"></div>
+  <p class="note" data-en="Real UI, real server, real WebRTC connection. The remote desktop shown is a sample drawn for the demo." data-tr="Gerçek arayüz, gerçek sunucu, gerçek WebRTC bağlantısı. Görünen uzak masaüstü demo için çizilmiş örnektir.">Real UI, real server, real WebRTC connection. The remote desktop shown is a sample drawn for the demo.</p>
+</header>
+
+<section id="features">
+  <h2 data-en="Why Open Remote Desktop?" data-tr="Neden Open Remote Desktop?">Why Open Remote Desktop?</h2>
+  <div class="grid">
+    <div class="card"><h3 data-en="One package" data-tr="Tek paket">One package</h3><p data-en="Server, web UI and internet tunnel are built into the app. Nothing else to install." data-tr="Sunucu, web arayüzü ve internet tüneli uygulamanın içinde. Başka bir şey kurmazsın.">Server, web UI and internet tunnel are built into the app. Nothing else to install.</p></div>
+    <div class="card"><h3 data-en="Nothing on the phone" data-tr="Telefona kurulum yok">Nothing on the phone</h3><p data-en="Just a browser. Touch controls: drag, tap, right-click, scroll, on-screen keyboard, Ctrl/⌘/Esc/arrows." data-tr="Sadece tarayıcı. Dokunmatik kontrol: sürükleme, tık, sağ tık, kaydırma, ekran klavyesi, Ctrl/⌘/Esc/oklar.">Just a browser. Touch controls: drag, tap, right-click, scroll, on-screen keyboard, Ctrl/⌘/Esc/arrows.</p></div>
+    <div class="card"><h3 data-en="Free remote access" data-tr="Ücretsiz uzaktan erişim">Free remote access</h3><p data-en="One-click Cloudflare Tunnel (no account needed) or Tailscale." data-tr="Tek tuşla Cloudflare tüneli (hesap açmadan) veya Tailscale.">One-click Cloudflare Tunnel (no account needed) or Tailscale.</p></div>
+    <div class="card"><h3 data-en="Unattended access" data-tr="Gözetimsiz erişim">Unattended access</h3><p data-en="Connect even when nobody is at the computer. A notification appears on connect, or turn on “ask me every time”." data-tr="Başında kimse olmasa da bağlan. Bağlanınca bildirim çıkar, istersen “her seferinde sor” modunu aç.">Connect even when nobody is at the computer. A notification appears on connect, or turn on “ask me every time”.</p></div>
+    <div class="card"><h3 data-en="Encrypted" data-tr="Şifreli">Encrypted</h3><p data-en="Video and input travel end-to-end encrypted over WebRTC. Your password is stored only as a scrypt hash." data-tr="Görüntü ve kontrol WebRTC ile uçtan uca şifreli. Parola yalnızca scrypt özeti olarak saklanır.">Video and input travel end-to-end encrypted over WebRTC. Your password is stored only as a scrypt hash.</p></div>
+    <div class="card"><h3 data-en="Company mode (optional)" data-tr="Kurumsal mod (isteğe bağlı)">Company mode (optional)</h3><p data-en="LDAP / Active Directory, multiple users, inside-VPN deployment with Docker." data-tr="LDAP / Active Directory, çoklu kullanıcı, Docker ile VPN içi kurulum.">LDAP / Active Directory, multiple users, inside-VPN deployment with Docker.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2 data-en="How it works" data-tr="Nasıl çalışır">How it works</h2>
+<div class="flow">Phone (browser) ──https/wss──▶ [server inside the app: login, pairing]
+        ▲                                   │  (same Wi-Fi, Cloudflare Tunnel or Tailscale)
+        └──── video + pointer/keyboard: WebRTC (direct, encrypted) ◀──── App (screen capture, input)</div>
+  <p class="note" data-en="The server only handles login and signaling. Video and input never pass through the server or the tunnel." data-tr="Sunucu yalnızca giriş ve bağlantı kurulumunu yönetir. Görüntü ve kontrol sunucudan veya tünelden geçmez.">The server only handles login and signaling. Video and input never pass through the server or the tunnel.</p>
+</section>
+
+<section id="install">
+  <h2 data-en="Install" data-tr="Kurulum">Install</h2>
+  <table>
+    <tr><th data-en="System" data-tr="Sistem">System</th><th data-en="File" data-tr="Dosya">File</th><th data-en="Status" data-tr="Durum">Status</th></tr>
+    <tr><td>macOS (Apple Silicon)</td><td><code>.dmg</code></td><td class="ok" data-en="Tested on real hardware" data-tr="Gerçek cihazda denendi">Tested on real hardware</td></tr>
+    <tr><td>macOS (Intel)</td><td><code>.dmg</code></td><td class="warn" data-en="Built in CI" data-tr="CI'da derleniyor">Built in CI</td></tr>
+    <tr><td>Windows</td><td><code>.exe</code></td><td class="warn" data-en="Built and launch-tested in CI" data-tr="CI'da derlenip açılış testi yapılıyor">Built and launch-tested in CI</td></tr>
+    <tr><td>Linux</td><td><code>.AppImage</code></td><td class="warn" data-en="Built and launch-tested in CI" data-tr="CI'da derlenip açılış testi yapılıyor">Built and launch-tested in CI</td></tr>
+  </table>
+  <ol class="steps">
+    <li data-en="<b>Open the app</b>, set a password under “Personal”, press <b>Start</b>." data-tr="<b>Uygulamayı aç</b>, “Kişisel” sekmesinde parola belirle, <b>Başlat</b>'a bas."><b>Open the app</b>, set a password under “Personal”, press <b>Start</b>.</li>
+    <li data-en="An address and a QR code appear." data-tr="Adres ve QR kod çıkar.">An address and a QR code appear.</li>
+    <li data-en="<b>Open it on your phone</b>, sign in, pick your computer, <b>Connect</b>." data-tr="<b>Telefonda aç</b>, giriş yap, bilgisayarını seç, <b>Bağlan</b>."><b>Open it on your phone</b>, sign in, pick your computer, <b>Connect</b>.</li>
+  </ol>
+  <p class="note" data-en="Windows / Linux / Intel Mac builds have not been tried on real machines yet. Reports are very welcome." data-tr="Windows / Linux / Intel Mac derlemeleri henüz gerçek cihazda denenmedi. Geri bildirimler çok değerli."><a href="https://github.com/ozkurtomer/open-remote-desktop/issues/new">Windows / Linux / Intel Mac builds have not been tried on real machines yet. Reports are very welcome.</a></p>
+</section>
+</div>
+<footer>MIT · <a href="https://github.com/ozkurtomer/open-remote-desktop">github.com/ozkurtomer/open-remote-desktop</a> · <a href="https://github.com/ozkurtomer">Ömer Özkurt</a></footer>
+<script>
+(function(){
+  var btn=document.getElementById('lang');
+  var lang=new URLSearchParams(location.search).get('lang')||((navigator.language||'').startsWith('tr')?'tr':'en');
+  function apply(l){
+    document.documentElement.lang=l;
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      var link=el.querySelector('a');
+      var html=el.getAttribute('data-'+l);
+      if(link&&el.tagName==='P'){link.innerHTML=html}else{el.innerHTML=html}
+    });
+    btn.textContent=l==='tr'?'EN':'TR';
+  }
+  btn.onclick=function(){lang=lang==='tr'?'en':'tr';apply(lang)};
+  apply(lang);
+})();
+</script>
+</body>
+</html>
