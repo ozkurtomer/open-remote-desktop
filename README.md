@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)
 
-**[Türkçe](#türkçe)** · **[English](#english)**
+**[Web sitesi / Website](https://ozkurtomer.github.io/open-remote-desktop/)** · **[Türkçe](#türkçe)** · **[English](#english)**
 
 <p align="center">
   <img src="docs/demo.gif" alt="Demo: giriş, bilgisayarını seç, bağlan, fare ve klavye ile kontrol / sign in, pick your computer, connect, control with pointer and keyboard" width="760">
@@ -50,9 +50,9 @@ Sunucu yalnızca giriş ve bağlantı kurulumunu (signaling) yönetir. Görünt�
 | Sistem | Dosya | Durum |
 |---|---|---|
 | macOS (Apple Silicon) | `OpenRemoteDesktop-*-mac-arm64.dmg` | Denendi (yerel derleme) |
-| macOS (Intel) | `OpenRemoteDesktop-*-mac-x64.dmg` | GitHub Actions ile üretilir, **denenmedi** |
-| Windows | `OpenRemoteDesktop-*-win-x64.exe` | GitHub Actions ile üretilir, **denenmedi** |
-| Linux | `OpenRemoteDesktop-*-linux-x86_64.AppImage` | GitHub Actions ile üretilir, **denenmedi** |
+| macOS (Intel) | `OpenRemoteDesktop-*-mac-x64.dmg` | GitHub Actions ile üretilir, **gerçek cihazda denenmedi** |
+| Windows | `OpenRemoteDesktop-*-win-x64.exe` | Her push'ta CI'da paketlenip açılış testi yapılıyor, **gerçek cihazda denenmedi** |
+| Linux | `OpenRemoteDesktop-*-linux-x86_64.AppImage` | Her push'ta CI'da paketlenip açılış testi yapılıyor, **gerçek cihazda denenmedi** |
 
 **macOS:** `.dmg`'yi aç, uygulamayı **Applications**'a sürükle. Uygulama Apple'a ücretli kayıtlı bir geliştirici imzası taşımıyor (ücretsiz "ad-hoc" imzalı), bu yüzden ilk açılışta macOS "doğrulanamadı" diyebilir:
 - uygulamaya **sağ tık → Aç → Aç**, veya
@@ -138,7 +138,7 @@ Sunucu testleri: `cd server && npm install && npm test`
 - Yalnızca birincil ekran paylaşılır; ses yok; pano/dosya aktarımı yok.
 - Çift tıklamanın hedef bilgisayarda doğru algılandığı doğrulanmadı.
 - Windows'ta UAC/kilit ekranı kontrol edilemez (servis modu yok).
-- Windows ve Linux paketleri CI ile üretilir ama gerçek cihazlarda denenmedi.
+- Windows ve Linux paketleri her push'ta CI'da derlenip açılış testinden geçiyor, ama gerçek cihazlarda henüz denenmedi.
 - Hızlı tünel adresi her açılışta değişir; kalıcı adres için kendi Cloudflare hesabınla adlandırılmış tünel veya Tailscale kullan.
 - Uygulama arayüzü yalnızca Türkçe.
 
@@ -190,9 +190,9 @@ Download the right file for your system from the [**Releases**](../../releases) 
 | System | File | Status |
 |---|---|---|
 | macOS (Apple Silicon) | `OpenRemoteDesktop-*-mac-arm64.dmg` | Tested (local build) |
-| macOS (Intel) | `OpenRemoteDesktop-*-mac-x64.dmg` | Built by GitHub Actions, **untested** |
-| Windows | `OpenRemoteDesktop-*-win-x64.exe` | Built by GitHub Actions, **untested** |
-| Linux | `OpenRemoteDesktop-*-linux-x86_64.AppImage` | Built by GitHub Actions, **untested** |
+| macOS (Intel) | `OpenRemoteDesktop-*-mac-x64.dmg` | Built by GitHub Actions, **not yet tried on real hardware** |
+| Windows | `OpenRemoteDesktop-*-win-x64.exe` | Packaged and launch-tested in CI on every push, **not yet tried on real hardware** |
+| Linux | `OpenRemoteDesktop-*-linux-x86_64.AppImage` | Packaged and launch-tested in CI on every push, **not yet tried on real hardware** |
 
 **macOS:** Open the `.dmg` and drag the app to **Applications**. The app is not signed with a paid Apple developer certificate (it uses a free "ad-hoc" signature), so macOS may say it "cannot be verified" on first launch:
 - **right-click the app → Open → Open**, or
@@ -278,7 +278,7 @@ Server tests: `cd server && npm install && npm test`
 - Only the primary display is shared; no audio; no clipboard or file transfer.
 - Double-click detection on the target computer has not been verified.
 - On Windows, the UAC prompt and lock screen cannot be controlled (no service mode).
-- Windows and Linux packages are built by CI but have not been tested on real devices.
+- Windows and Linux packages are built and launch-tested in CI on every push, but have not been tried on real devices yet.
 - The quick tunnel address changes on every start; for a permanent address use a named tunnel with your own Cloudflare account, or Tailscale.
 - The app interface is Turkish only.
 
