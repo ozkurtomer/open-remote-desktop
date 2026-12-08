@@ -12,3 +12,61 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: cd server && npm ci && npm test
+
+  # Windows, Linux ve macOS paketlerinin her push'ta derlendiğini ve açıldığını doğrular.
+  # Builds the desktop app on all three platforms and launches it for a short smoke test.
+  package-smoke:
+    name: Paket + açılış testi (${{ matrix.os }})
+    needs: server-tests
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest,  args: '--linux dir --x64', cf_platform: linux,  cf_arch: x64 }
+          - { os: windows-latest, args: '--win dir --x64',   cf_platform: win32,  cf_arch: x64 }
+          - { os: macos-15,       args: '--mac dir --arm64', cf_platform: darwin, cf_arch: arm64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Paketle (unpacked)
+        working-directory: host
+        run: |
+          npm ci
+          npm run prepare-bundle
+          npm run fetch-cloudflared -- --platform ${{ matrix.cf_platform }} --arch ${{ matrix.cf_arch }}
+          npx electron-builder ${{ matrix.args }} --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Linux sistem kütüphaneleri
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y xvfb libxtst6 libnss3 libgbm1 libasound2t64
+      - name: Uygulamayı başlat (20 sn çalışmalı, çökmemeli)
+        working-directory: host/dist
+        run: |
+          case "$RUNNER_OS" in
+            Linux)   BIN="linux-unpacked/open-remote-desktop"; RUN="xvfb-run -a" ; EXTRA="--no-sandbox" ;;
+            Windows) BIN="win-unpacked/OpenRemoteDesktop.exe"; RUN="" ; EXTRA="" ;;
+            macOS)   BIN="mac-arm64/OpenRemoteDesktop.app/Contents/MacOS/OpenRemoteDesktop"; RUN="" ; EXTRA="" ;;
+          esac
+          ls -la "$(dirname "$BIN")" | head -20
+          test -f "$BIN" || { echo "::error::Çalıştırılabilir dosya yok: $BIN"; exit 1; }
+          $RUN "./$BIN" --hidden $EXTRA > app.log 2>&1 &
+          PID=$!
+          sleep 20
+          if kill -0 "$PID" 2>/dev/null; then
+            echo "Uygulama 20 saniyedir çalışıyor: OK"
+            kill "$PID" 2>/dev/null || true
+            [ "$RUNNER_OS" = "Windows" ] && taskkill //F //IM OpenRemoteDesktop.exe >/dev/null 2>&1 || true
+            cat app.log || true
+          else
+            wait "$PID"; CODE=$?
+            cat app.log || true
+            echo "::error::Uygulama erken kapandı (çıkış kodu $CODE)"
+            exit 1
+          fi

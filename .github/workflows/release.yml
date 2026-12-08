@@ -16,8 +16,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-latest,   args: '--mac --arm64',  cf_platform: darwin, cf_arch: arm64 }
-          - { os: macos-latest,   args: '--mac --x64',    cf_platform: darwin, cf_arch: x64 }
+          - { os: macos-15,       args: '--mac --arm64',  cf_platform: darwin, cf_arch: arm64 }
+          - { os: macos-15,       args: '--mac --x64',    cf_platform: darwin, cf_arch: x64 }
           - { os: windows-latest, args: '--win --x64',    cf_platform: win32,  cf_arch: x64 }
           - { os: ubuntu-latest,  args: '--linux --x64',  cf_platform: linux,  cf_arch: x64 }
     runs-on: ${{ matrix.os }}
